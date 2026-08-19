@@ -1,4 +1,4 @@
-from htmlnode import HTMLNode, LeafNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 from textnode import TextNode, TextType, text_node_to_html_node, text_to_textnodes
 from markdown_blocks import markdown_to_blocks
 from block import BlockType, block_to_block_type
@@ -14,16 +14,16 @@ def text_to_children(text):
 
 
 def heading_to_html(block):
-    level = len(block.split(" ")[0])  # number of #
-    text = block[level + 1 :]         # skip "# "
-    return HTMLNode(
+    level = len(block.split(" ")[0])
+    text = block[level + 1 :]
+    return ParentNode(
         tag=f"h{level}",
         children=text_to_children(text),
     )
 
 
 def paragraph_to_html(block):
-    return HTMLNode(
+    return ParentNode(
         tag="p",
         children=text_to_children(block),
     )
@@ -33,7 +33,7 @@ def quote_to_html(block):
     lines = [line[1:].lstrip() for line in block.split("\n")]
     text = " ".join(lines)
 
-    return HTMLNode(
+    return ParentNode(
         tag="blockquote",
         children=text_to_children(text),
     )
@@ -45,12 +45,12 @@ def unordered_list_to_html(block):
     children = []
 
     for item in items:
-        text = item[2:]  # remove "- "
+        text = item[2:]
         children.append(
-            HTMLNode("li", children=text_to_children(text))
+            ParentNode("li", children=text_to_children(text))
         )
 
-    return HTMLNode("ul", children=children)
+    return ParentNode("ul", children=children)
 
 
 def ordered_list_to_html(block):
@@ -60,10 +60,10 @@ def ordered_list_to_html(block):
     for item in items:
         text = item.split(". ", 1)[1]
         children.append(
-            HTMLNode("li", children=text_to_children(text))
+            ParentNode("li", children=text_to_children(text))
         )
 
-    return HTMLNode("ol", children=children)
+    return ParentNode("ol", children=children)
 
 
 def code_block_to_html(block):
@@ -73,10 +73,10 @@ def code_block_to_html(block):
         TextNode(code, TextType.TEXT)
     )
 
-    return HTMLNode(
+    return ParentNode(
         tag="pre",
         children=[
-            HTMLNode(tag="code", children=[code_node])
+            ParentNode(tag="code", children=[code_node])
         ],
     )
 
@@ -109,6 +109,6 @@ def markdown_to_html_node(markdown):
         else:
             raise Exception("Unknown block type")
 
-    return HTMLNode(tag="div", children=children)
+    return ParentNode(tag="div", children=children)
 
 

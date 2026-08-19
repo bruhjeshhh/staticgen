@@ -13,6 +13,14 @@ def extract_markdown_images(text):
     return re.findall(pattern, text)
 
 
+def extract_title(markdown):
+    lines = markdown.split("\n")
+    for line in lines:
+        if line.startswith("# ") and len(line) > 2 and line[2] != "#":
+            return line[2:].strip()
+    raise Exception("No h1 header found")
+
+
 def extract_markdown_links(text):
     """
     Extracts markdown links of the form:
