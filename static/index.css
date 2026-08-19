@@ -1,0 +1,39 @@
+body {
+  max-width: 50em;
+  margin: 0 auto;
+  padding: 2em;
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+article {
+  max-width: 50em;
+}
+
+img {
+  max-width: 100%;
+}
+
+blockquote {
+  border-left: 4px solid #ddd;
+  padding-left: 1em;
+  color: #666;
+  margin-left: 0;
+}
+
+code {
+  background-color: #f4f4f4;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+}
+
+pre {
+  background-color: #f4f4f4;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}

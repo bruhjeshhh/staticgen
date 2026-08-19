@@ -1,4 +1,5 @@
 import os
+import shutil
 from markdown_to_html import markdown_to_html_node
 from markdown_extract import extract_title
 
@@ -27,7 +28,6 @@ def generate_page(from_path, template_path, dest_path):
 def main():
     public_dir = "public"
     if os.path.exists(public_dir):
-        import shutil
         shutil.rmtree(public_dir)
     os.makedirs(public_dir)
 
@@ -38,10 +38,17 @@ def main():
             rel_path = os.path.relpath(src_path, static_dir)
             dest_path = os.path.join(public_dir, rel_path)
             os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-            import shutil
             shutil.copy2(src_path, dest_path)
 
-    generate_page("content/index.md", "template.html", "public/index.html")
+    content_dir = "content"
+    for root, dirs, files in os.walk(content_dir):
+        for file in files:
+            if file.endswith(".md"):
+                from_path = os.path.join(root, file)
+                rel_path = os.path.relpath(from_path, content_dir)
+                html_path = os.path.splitext(rel_path)[0] + ".html"
+                dest_path = os.path.join(public_dir, html_path)
+                generate_page(from_path, "template.html", dest_path)
 
 
 main()
